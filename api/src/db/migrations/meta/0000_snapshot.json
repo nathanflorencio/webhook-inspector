@@ -1,5 +1,5 @@
 {
-  "id": "00d27691-bbbc-4732-807e-a8b702dea116",
+  "id": "918236ea-d276-4728-9bed-30271cc405fd",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -51,8 +51,8 @@
           "primaryKey": false,
           "notNull": false
         },
-        "queryparams": {
-          "name": "queryparams",
+        "query_params": {
+          "name": "query_params",
           "type": "jsonb",
           "primaryKey": false,
           "notNull": false
