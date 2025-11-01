@@ -1,12 +1,11 @@
 import { Link } from '@tanstack/react-router'
+import { formatDistanceToNow } from 'date-fns'
 import { IconButton } from './ui/icon-button'
 import { Trash2Icon } from 'lucide-react'
 import { Checkbox } from './ui/checkbox'
-import { formatDistanceToNow } from 'date-fns'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
 
-interface WebhooksListItemProps {
+interface WebhookListItemProps {
   webhook: {
     id: string
     method: string
@@ -21,7 +20,7 @@ export function WebhooksListItem({
   webhook,
   onWebhookChecked,
   isWebhookChecked,
-}: WebhooksListItemProps) {
+}: WebhookListItemProps) {
   const queryClient = useQueryClient()
 
   const { mutate: deleteWebhook } = useMutation({
@@ -31,12 +30,14 @@ export function WebhooksListItem({
       })
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['webhooks'] })
+      queryClient.invalidateQueries({
+        queryKey: ['webhooks'],
+      })
     },
   })
 
   return (
-    <div className="rounded-ld transition-colors duration-150 hover:bg-zinc-700/30 group">
+    <div className="group rounded-lg transition-colors duration-150 hover:bg-zinc-700/30">
       <div className="flex items-start gap-3 px-4 py-2.5">
         <Checkbox
           onCheckedChange={() => onWebhookChecked(webhook.id)}
@@ -48,7 +49,7 @@ export function WebhooksListItem({
           params={{ id: webhook.id }}
           className="flex flex-1 min-w-0 items-start gap-3"
         >
-          <span className="w-12 shrink-0 font-mono text-xs font-semibold text-zinc-400 text-right">
+          <span className="w-12 shrink-0 font-mono text-xs font-semibold text-zinc-300 text-right">
             {webhook.method}
           </span>
           <div className="flex-1 min-w-0">

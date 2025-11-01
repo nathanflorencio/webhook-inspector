@@ -25,7 +25,7 @@ export function WebhookDetailHeader({
           <span className="underline underline-offset-4">{ip}</span>
         </div>
         <span className="w-px h-4 bg-zinc-700" />
-        <div className="flex items-center gap-2 text-sm text-zinc-400">
+        <div className="flex items-center gap-1 text-sm text-zinc-400">
           <span>at</span>
           <span>{createdAt.toLocaleString('en-US')}</span>
         </div>

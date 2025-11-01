@@ -1,9 +1,9 @@
 import { Loader2, Wand2 } from 'lucide-react'
+import * as Dialog from '@radix-ui/react-dialog'
 import { webhookListSchema } from '../http/schemas/webhooks'
 import { WebhooksListItem } from './webhooks-list-item'
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
-import * as Dialog from '@radix-ui/react-dialog'
 import { CodeBlock } from './ui/code-block'
 
 export function WebhooksList() {
@@ -11,9 +11,9 @@ export function WebhooksList() {
   const observerRef = useRef<IntersectionObserver>(null)
 
   const [checkedWebhooksIds, setCheckedWebhooksIds] = useState<string[]>([])
-  const [generateHandlerCode, setGenerateHandlerCode] = useState<string | null>(
-    null,
-  )
+  const [generatedHandlerCode, setGeneratedHandlerCode] = useState<
+    string | null
+  >(null)
 
   const { data, hasNextPage, fetchNextPage, isFetchingNextPage } =
     useSuspenseInfiniteQuery({
@@ -31,7 +31,7 @@ export function WebhooksList() {
         return webhookListSchema.parse(data)
       },
       getNextPageParam: (lastPage) => {
-        lastPage.nextCursor ?? undefined
+        return lastPage.nextCursor ?? undefined
       },
       initialPageParam: undefined as string | undefined,
     })
@@ -90,7 +90,7 @@ export function WebhooksList() {
 
     const data: GenerateResponse = await response.json()
 
-    setGenerateHandlerCode(data.code)
+    setGeneratedHandlerCode(data.code)
   }
 
   const hasAnyWebhookChecked = checkedWebhooksIds.length > 0
@@ -100,10 +100,10 @@ export function WebhooksList() {
       <div className="flex-1 overflow-y-auto">
         <div className="space-y-1 p-2">
           <button
-            disabled={!hasAnyWebhookChecked}
             type="button"
-            className="bg-indigo-400 mb-3 text-white w-full rounded-lg flex items-center justify-center gap-3 fonte-medium text-sm py-2 disabled:opacity-50"
-            onClick={handleGenerateHandler}
+            disabled={!hasAnyWebhookChecked}
+            className="bg-indigo-400 mb-3 text-white w-full rounded-lg flex items-center justify-center gap-3 font-medium text-sm py-2 disabled:opacity-50"
+            onClick={() => handleGenerateHandler()}
           >
             <Wand2 className="size-4" />
             Gerar handler
@@ -132,13 +132,13 @@ export function WebhooksList() {
         )}
       </div>
 
-      {!!generateHandlerCode && (
+      {!!generatedHandlerCode && (
         <Dialog.Root defaultOpen>
           <Dialog.Overlay className="bg-black/60 inset-0 fixed z-20" />
 
           <Dialog.Content className="flex items-center justify-center fixed left-1/2 top-1/2 max-h-[85vh] w-[90vw] -translate-x-1/2 -translate-y-1/2 z-40">
             <div className="bg-zinc-900 w-[600px] p-4 rounded-lg border border-zinc-800 max-h-[620px] overflow-y-auto">
-              <CodeBlock lang="typescript" code={generateHandlerCode} />
+              <CodeBlock language="typescript" code={generatedHandlerCode} />
             </div>
           </Dialog.Content>
         </Dialog.Root>

@@ -6,8 +6,8 @@ interface SectionDataTableProps extends ComponentProps<'div'> {
 }
 
 export function SectionDataTable({
-  data,
   className,
+  data,
   ...props
 }: SectionDataTableProps) {
   return (
